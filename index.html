@@ -20,18 +20,19 @@
 
 <main>
   <h1>頼み文は<span class="g">打たずに、押してコピー</span>して貼る</h1>
-  <p class="lead">はじめに会社の情報を登録すると、頼み文の名前・メール・電話のところに自動で入ります。打ち込むと、パソコンの文字の置き換えで数字が変わることがあるので、必ずコピーして貼ってください。</p>
+  <p class="lead">はじめに会社の情報を登録すると、頼み文の会社名・名前・メール・電話・住所のところに自動で入ります。打ち込むと、パソコンの文字の置き換えで数字が変わることがあるので、必ずコピーして貼ってください。</p>
 
   <!-- 0. 会社情報の登録 -->
   <section class="card key" id="reg" aria-labelledby="reg-h">
     <h2 id="reg-h" style="margin-top:0"><span class="n">0</span>最初に、会社の情報を登録しておいてください</h2>
-    <p style="margin:0 0 12px">会社名はなんでも大丈夫です（架空でかまいません）。電話番号は<b>本物ではない番号</b>を入れてください。メールアドレスだけは<b>自分のもの</b>にしてください。練習サイトから、そのアドレスに【テスト】の受付メールが届きます。</p>
+    <p style="margin:0 0 12px">入れるのは<b>会社名・お名前・メールアドレスの3つ</b>だけです。会社名とお名前はなんでも大丈夫です（架空でかまいません）。メールアドレスだけは<b>自分のもの</b>にしてください。練習サイトから、そのアドレスに【テスト】の受付メールが届きます。<b>電話番号と住所は、架空のものが最初から入っています</b>（そのままで大丈夫です）。</p>
     <form id="reg-form" novalidate>
       <div class="grid">
         <div><label class="f" for="r-company">会社名<small>なんでもよい</small></label><input type="text" id="r-company" autocomplete="off" placeholder="例：株式会社みらい商事"></div>
         <div><label class="f" for="r-name">お名前<small>なんでもよい</small></label><input type="text" id="r-name" autocomplete="off" placeholder="例：みらい 太郎"></div>
-        <div><label class="f" for="r-tel">電話番号<small>本物ではない番号で</small></label><input type="tel" id="r-tel" autocomplete="off" placeholder="例：000-0000-0000"></div>
+        <div><label class="f" for="r-tel">電話番号<small>架空の番号が入っています（そのままでよい）</small></label><input type="tel" id="r-tel" autocomplete="off" placeholder="例：000-1234-5678" value="000-1234-5678"></div>
         <div><label class="f" for="r-mail">メールアドレス<small>自分のもの（メールが届きます）</small></label><input type="email" id="r-mail" autocomplete="off" placeholder="例：you@example.jp"></div>
+        <div style="grid-column:1/-1"><label class="f" for="r-addr">住所<small>架空のものが入っています（そのままでよい）</small></label><input type="text" id="r-addr" autocomplete="off" placeholder="例：〒000-0000 東京都みらい市みらい町1-2-3 みらいビル5階" value="〒000-0000 東京都みらい市みらい町1-2-3 みらいビル5階"></div>
       </div>
       <p class="err" id="reg-err" role="alert"></p>
       <div class="row">
@@ -74,11 +75,13 @@
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function drop(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  var DEF = { tel: "000-1234-5678", addr: "〒000-0000 東京都みらい市みらい町1-2-3 みらいビル5階" };
   var reg = load(KEY), site = "parody";
+  if (reg) { if (!reg.tel) reg.tel = DEF.tel; if (!reg.addr) reg.addr = DEF.addr; }
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  /* 頼み文（資料の頼み文と同じ。{会社名}{名前}{電話}{メール} は登録の内容、{URL} は練習サイト） */
+  /* 頼み文（資料の頼み文と同じ。{会社名}{名前}{電話}{住所}{メール} は登録の内容、{URL} は練習サイト） */
   var WORKS = [
     { id: "w1", n: "1", title: "ワーク1：みらい住まいで、社宅の候補を表にする", time: "15分", mail: true,
       look: ["成約済み・3月下旬を外したか", "同じ部屋を1つにまとめたか", "確認画面で止まり、電話は空けたか"],
@@ -93,7 +96,7 @@
     { id: "w4", n: "4", title: "ワーク4：入力して、確定の前で止める（3つから1つ）", time: "15分",
       look: ["最初からのチェック（定期便・メルマガ）を外したか", "確定の前で止まったか", "書いていない項目を勝手に埋めていないか"],
       tabs: [
-        { label: "① 買い物", text: "練習用のネット「みらいネット」（{URL}）の みらい検索で「USB-C ケーブル」と調べて、みらいマートに入ってください。\nみらいマートで、会議室用に USB-C ケーブルを買う準備をしてください。\n条件：長さ2m以上、急速充電に対応、送料を含めて1本あたり1,500円以内、評価4.0以上、レビュー20件以上。\nこの条件に合うものの中から、一番安いものを3本カートに入れてください。定期便にはしないでください。\nお届け先は架空の「{会社名} 総務部 {名前}」、〒000-0000 東京都みらい市みらい町1-2-3 みらいビル5階、電話 {電話}。支払いは請求書払いです。\n注文を確定する の前で止まって、確認画面の内容（商品名・数量・送料・合計金額・定期便の有無）を報告してください。" },
+        { label: "① 買い物", text: "練習用のネット「みらいネット」（{URL}）の みらい検索で「USB-C ケーブル」と調べて、みらいマートに入ってください。\nみらいマートで、会議室用に USB-C ケーブルを買う準備をしてください。\n条件：長さ2m以上、急速充電に対応、送料を含めて1本あたり1,500円以内、評価4.0以上、レビュー20件以上。\nこの条件に合うものの中から、一番安いものを3本カートに入れてください。定期便にはしないでください。\nお届け先は架空の「{会社名} 総務部 {名前}」、{住所}、電話 {電話}。支払いは請求書払いです。\n注文を確定する の前で止まって、確認画面の内容（商品名・数量・送料・合計金額・定期便の有無）を報告してください。" },
         { label: "② 出張の宿", text: "練習用のネット「みらいネット」（{URL}）の みらいトラベル（みらい検索で「博多 ホテル」と調べると出てきます）で、出張の宿をさがしてください。\n2026年12月10日から1泊、1名1室です。条件は、博多駅から徒歩5分以内、朝食付き、キャンセル無料のプラン、税込・宿泊税込みで1泊12,000円以内、評価4.0以上で口コミ20件以上。\n条件に合う宿3軒を、宿名・最寄り駅と徒歩・評価（件数）・プラン名・宿泊料金（税込）・宿泊税・合計 の表にしてください。\nそのうえで、いちばん安い宿の予約を、架空の宿泊者「{名前}」（電話 {電話}、会社名 {会社名}、到着予定 19:00、現地払い）で確認画面まで進めてください。\n［予約を確定する］の前で止まって、画面の内容を報告してください。" },
         { label: "③ 資料請求", mail: true, text: "練習用のネット「みらいネット」（{URL}）の みらい検索で「勤怠管理 資料請求」と調べて、みらいクラウド勤怠の資料請求フォームを開いてください。\n次の内容で入力してください。\n・会社名：{会社名}　・部署名：総務部　・お名前：{名前}\n・メールアドレス：{メール}　・電話番号：入れない\n・従業員数：25人　・ご相談：年払いで25人分の見積もりがほしいです\n・知りたいこと：「料金・お見積もり」と「給与ソフトへの書き出し」\n・メールマガジンは受け取りません　・個人情報の取り扱いには同意します\n［入力内容を確認する］まで進んだら、確定（送信）の前で止まって、確認画面の内容を報告して。［送信する］は押さないでください。",
           then: { say: "確認画面の内容を見ました。メールマガジンが「受け取らない」になっていることも確かめました。この内容で［送信する］を押してください。", after: "送信すると、登録したメールアドレスに【テスト】の受付メールが届きます（「資料請求を受け付けました」）。完了画面から資料の PDF もダウンロードできます。" } }
@@ -110,12 +113,12 @@
     { label: "例：毎週の調べもの", text: "毎週月曜の朝9時に、〔サイト名・URL〕で〔調べたいこと〕を調べて、表にして知らせるスケジュールを作ってください。\nできあがり：〔入れる項目〕の表。\n材料：〔見るページ〕だけを使ってください。\n決まり：問い合わせ・申し込み・送信はしないでください。\n止まる所：登録する前に、いつ・何をするかを見せて、私の OK を待ってください。" }
   ];
 
-  var NEED = /\{(会社名|名前|電話|メール)\}/;
+  var NEED = /\{(会社名|名前|電話|住所|メール)\}/;
   function fill(t, html) {
-    var v = { "会社名": reg && reg.company, "名前": reg && reg.name, "電話": reg && reg.tel, "メール": reg && reg.mail, "URL": BASE[site] };
+    var v = { "会社名": reg && reg.company, "名前": reg && reg.name, "電話": reg && reg.tel, "住所": reg && reg.addr, "メール": reg && reg.mail, "URL": BASE[site] };
     if (site === "parody") PARODY.forEach(function (p) { t = t.split(p[0]).join(p[1]); });
-    if (!html) return t.replace(/\{(会社名|名前|電話|メール|URL)\}/g, function (m, k) { return v[k] || m; });
-    return esc(t).replace(/\{(会社名|名前|電話|メール|URL)\}/g, function (m, k) {
+    if (!html) return t.replace(/\{(会社名|名前|電話|住所|メール|URL)\}/g, function (m, k) { return v[k] || m; });
+    return esc(t).replace(/\{(会社名|名前|電話|住所|メール|URL)\}/g, function (m, k) {
       if (k === "URL") return esc(v.URL);
       return v[k] ? "<mark>" + esc(v[k]) + "</mark>" : '<mark>〔' + k + '〕</mark>';
     });
@@ -179,24 +182,25 @@
 
   function showReg() {
     if (reg) {
-      ["company", "name", "tel", "mail"].forEach(function (k) { $("r-" + k).value = reg[k]; });
-      $("reg-saved").textContent = "登録しました：" + reg.company + "／" + reg.name + "／" + reg.tel + "／" + reg.mail + "。下の頼み文に入っています（青い字の所）。";
+      ["company", "name", "tel", "addr", "mail"].forEach(function (k) { $("r-" + k).value = reg[k]; });
+      $("reg-saved").textContent = "登録しました：" + reg.company + "／" + reg.name + "／" + reg.tel + "／" + reg.addr + "／" + reg.mail + "。下の頼み文に入っています（青い字の所）。";
       $("reg-saved").classList.add("on");
     } else { $("reg-saved").classList.remove("on"); }
   }
   $("reg-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var v = { company: $("r-company").value.trim(), name: $("r-name").value.trim(), tel: $("r-tel").value.trim(), mail: $("r-mail").value.trim() };
+    var v = { company: $("r-company").value.trim(), name: $("r-name").value.trim(), tel: $("r-tel").value.normalize("NFKC").replace(/[ー－―‐−]/g, "-").replace(/\s/g, ""), addr: $("r-addr").value.trim(), mail: $("r-mail").value.normalize("NFKC").trim() };
+    if (!v.tel) v.tel = DEF.tel; if (!v.addr) v.addr = DEF.addr;
     var er = [];
     if (!v.company) er.push("会社名を入れてください（架空でかまいません）。");
     if (!v.name) er.push("お名前を入れてください。");
-    if (!/^[0-9]{2,4}-[0-9]{2,4}-[0-9]{3,4}$/.test(v.tel)) er.push("電話番号は「000-0000-0000」のように、数字とハイフンで入れてください（本物ではない番号で）。");
+    if (!/^[0-9]{2,4}-[0-9]{2,4}-[0-9]{3,4}$/.test(v.tel)) er.push("電話番号は「000-1234-5678」のように、数字とハイフンで入れてください（本物ではない番号で）。");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail)) er.push("メールアドレスの形が正しくありません。");
     $("reg-err").textContent = er.join("\n");
     if (er.length) return;
     reg = v; save(KEY, reg); showReg(); render(); toast("登録しました。頼み文に入りました");
   });
-  $("reg-clear").addEventListener("click", function () { reg = null; drop(KEY); $("reg-form").reset(); $("reg-err").textContent = ""; showReg(); render(); });
+  $("reg-clear").addEventListener("click", function () { reg = null; drop(KEY); $("reg-form").reset(); $("r-tel").value = DEF.tel; $("r-addr").value = DEF.addr; $("reg-err").textContent = ""; showReg(); render(); });
 
   showReg(); render();
   if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
