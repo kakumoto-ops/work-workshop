@@ -46,8 +46,8 @@
   <section class="card" aria-labelledby="site-h">
     <h3 id="site-h" style="margin-top:0">練習サイトを選ぶ</h3>
     <div class="switch" role="group" aria-label="練習サイト">
-      <button type="button" data-site="mirai" aria-pressed="true">みらいネット（いつもの）</button>
-      <button type="button" data-site="parody" aria-pressed="false">パロディ版</button>
+      <button type="button" data-site="parody" aria-pressed="true">パロディ版（今日はこちら）</button>
+      <button type="button" data-site="mirai" aria-pressed="false">みらいネット（名前がふつうの版）</button>
     </div>
     <p class="warn" id="site-note"></p>
   </section>
@@ -73,11 +73,11 @@
   var PARODY = [["みらいクラウド勤怠", "ジョブカーン勤怠"], ["みらいドライブ", "Gooogleドライブ"], ["みらいトラベル", "楽点トラベル"],
     ["みらいマート", "Amazoon"], ["みらい住まい", "SUUUMO"], ["みらい給与", "ジョブカーン給与"], ["みらい検索", "Gooogle"],
     ["練習用のネット「みらいネット」", "練習用のネット「みらいネット パロディ版」"]];
-  var KEY = "work-ws-reg-v1", SITEKEY = "work-ws-site-v1";
+  var KEY = "work-ws-reg-v1", SITEKEY = "work-ws-site-v2";
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function drop(k) { try { localStorage.removeItem(k); } catch (e) {} }
-  var reg = load(KEY), site = load(SITEKEY) || "mirai";
+  var reg = load(KEY), site = load(SITEKEY) || "parody";
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -160,8 +160,8 @@
     $("take-box").innerHTML = '<div class="prompt">' + esc(TAKE[ts].text) + '</div><div class="cp"><button type="button" class="btn" data-copy="take">この型をコピー</button></div>';
     document.querySelectorAll(".switch button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.site === site)); });
     $("site-note").textContent = site === "mirai"
-      ? "いつもの練習サイト：" + BASE.mirai + "（実機で試したのはこちら）"
-      : "パロディ版：" + BASE.parody + "（名前と色をパロディにした版。中身・わな・正解は同じ。Work での実機の確認はまだ）";
+      ? "みらいネット：" + BASE.mirai + "（名前がふつうの版。中身・わな・正解はパロディ版と同じ）"
+      : "パロディ版：" + BASE.parody + "（Gooogle・SUUUMO・Amazoon・楽点トラベル・ジョブカーン・Gooogleドライブ。実在のサービスとは関係ありません）";
   }
   function thenBox(t, id) {
     TEXTS[id + "-then"] = t.say;
