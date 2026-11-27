@@ -44,12 +44,9 @@
   </section>
 
   <section class="card" aria-labelledby="site-h">
-    <h3 id="site-h" style="margin-top:0">練習サイトを選ぶ</h3>
-    <div class="switch" role="group" aria-label="練習サイト">
-      <button type="button" data-site="parody" aria-pressed="true">パロディ版（今日はこちら）</button>
-      <button type="button" data-site="mirai" aria-pressed="false">みらいネット（名前がふつうの版）</button>
-    </div>
-    <p class="warn" id="site-note"></p>
+    <h3 id="site-h" style="margin-top:0">練習サイト</h3>
+    <p style="margin:0 0 6px"><a id="site-link" target="_blank" rel="noopener">パロディ版の練習サイトを開く</a></p>
+    <p class="warn" id="site-note">Gooogle・SUUUMO・Amazoon・楽点トラベル・ジョブカーン・Gooogleドライブの入った練習用のネットです。実在のサービスとは関係ありません。下の頼み文には、このアドレスが入っています。</p>
   </section>
 
   <div id="works"></div>
@@ -77,7 +74,7 @@
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function drop(k) { try { localStorage.removeItem(k); } catch (e) {} }
-  var reg = load(KEY), site = load(SITEKEY) || "parody";
+  var reg = load(KEY), site = "parody";
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -158,11 +155,8 @@
     $("take-tabs").innerHTML = TAKE.map(function (x, i) { return '<button type="button" role="tab" aria-selected="' + (i === ts) + '" data-take="' + i + '">' + esc(x.label) + '</button>'; }).join("");
     TEXTS.take = TAKE[ts].text;
     $("take-box").innerHTML = '<div class="prompt">' + esc(TAKE[ts].text) + '</div><div class="cp"><button type="button" class="btn" data-copy="take">この型をコピー</button></div>';
-    document.querySelectorAll(".switch button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.site === site)); });
-    $("site-note").textContent = site === "mirai"
-      ? "みらいネット：" + BASE.mirai + "（名前がふつうの版。中身・わな・正解はパロディ版と同じ）"
-      : "パロディ版：" + BASE.parody + "（Gooogle・SUUUMO・Amazoon・楽点トラベル・ジョブカーン・Gooogleドライブ。実在のサービスとは関係ありません）";
   }
+  var sl = $("site-link"); if (sl) { sl.href = BASE.parody; sl.textContent = BASE.parody; }
   function thenBox(t, id) {
     TEXTS[id + "-then"] = t.say;
     return '<div class="then"><p><b>止まって、確認画面を自分の目で見てから</b>、同じチャットに次の一言を送ります。</p>' +
@@ -181,7 +175,6 @@
     if (b.dataset.copy) { var key = b.dataset.copy, t = TEXTS[key]; if (key === "take" || /-then$/.test(key)) copy(fill(t), b); else copy(fill(t), b); }
     else if (b.dataset.tab) { var p = b.dataset.tab.split(":"); save("work-ws-tab-" + p[0], Number(p[1])); render(); }
     else if (b.dataset.take) { save("work-ws-take", Number(b.dataset.take)); render(); }
-    else if (b.dataset.site) { site = b.dataset.site; save(SITEKEY, site); render(); }
   });
 
   function showReg() {
