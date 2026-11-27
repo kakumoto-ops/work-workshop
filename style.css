@@ -42,7 +42,7 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,96
 .prompt{position:relative;border:2px dashed #A9B3C1;border-radius:14px;background:var(--soft);padding:16px 16px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.8}
 .prompt mark{background:#DCE8FB;color:#0B3E8A;border-radius:4px;padding:0 3px;font-weight:700}
 .prompt.locked{color:#9AA1AB}
-.cp{display:flex;justify-content:flex-end;margin-top:8px}
+.cp{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cp .btn{padding:10px 18px}
 .cp .btn.done{background:#1E7B45}
 .look{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -53,6 +53,7 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,96
 .then p{margin:4px 0}
 .pill{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:#fff;border:1px solid var(--line);color:var(--sub)}
 .pill.mail{border-color:#9CC3F5;color:var(--blue);background:#EEF6FF}
+.pill.desk{border-color:#F3B4BE;color:#C21E37;background:#FFF1F3}
 .tabs4{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
 .tabs4 button{font:inherit;font-weight:700;border:1.5px solid #C9CED6;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
 .tabs4 button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}

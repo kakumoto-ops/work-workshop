@@ -20,7 +20,7 @@
 
 <main>
   <h1>頼み文は<span class="g">打たずに、押してコピー</span>して貼る</h1>
-  <p class="lead">はじめに会社の情報を登録すると、頼み文の会社名・名前・メール・電話・住所のところに自動で入ります。打ち込むと、パソコンの文字の置き換えで数字が変わることがあるので、必ずコピーして貼ってください。</p>
+  <p class="lead">はじめに会社の情報を登録すると、頼み文の会社名・名前・メール・電話・住所のところに自動で入ります。［アプリの Work で開く］を押すと、ChatGPT アプリが Work で開いて、頼み文が入力欄に入ります（送信はされません。初めてのときはブラウザが「ChatGPT を開きますか？」と聞くので［開く］）。開かないときは［この頼み文をコピー］で貼ってください。打ち込むと、パソコンの文字の置き換えで数字が変わることがあるので、必ずコピーして貼ってください。</p>
 
   <!-- 0. 会社情報の登録 -->
   <section class="card key" id="reg" aria-labelledby="reg-h">
@@ -83,18 +83,18 @@
 
   /* 頼み文（資料の頼み文と同じ。{会社名}{名前}{電話}{住所}{メール} は登録の内容、{URL} は練習サイト） */
   var BR = "・サイトの操作は、ChatGPT アプリの中のブラウザ（右の画面）で行ってください。私が横で見られるようにするためです。サイトを開くのに、ほかのやり方は使わないでください。";
-  var FOLDER = "Mac の「書類」フォルダ（Finder の左の列にある「書類」。英語の表示では Documents）の中の「AI練習」フォルダ";
+  var FOLDER = "デスクトップの「ワークショップ練習用書類」フォルダ";
   var WORKS = [
     { id: "w1", n: "1", title: "ワーク1：みらい住まいで、社宅の候補を表にする", time: "15分", mail: true,
       look: ["成約済み・3月下旬を外したか", "同じ部屋を1つにまとめたか", "確認画面で止まり、電話は空けたか"],
       text: "【役割】\nあなたは総務部の担当者です。新人の社宅探しを手伝ってください。\n\n【背景】\n4月入社の新人の社宅を探しています。3月中旬から入社前の研修があるため、3月上旬までに入居できる部屋が必要です。\n\n【使うサイト】\n練習用のネット「みらいネット」（{URL}）。検索サイト「みらい検索」で「みらい住まい」を探して入ってください。\n\n【部屋の条件】\n・さくら駅か、みどり駅から徒歩10分以内\n・家賃と管理費を足して、月8万円以内\n・間取りは1K以上（ワンルームは不可）で、20㎡以上\n・バス・トイレ別\n・2階以上\n・2027年3月上旬までに入居できる\n\n【やること】\n1. 条件に合う物件を全部探して、比べる表にする（物件名と部屋番号・駅と徒歩・家賃・管理費・合計・間取りと面積・階・入居できる時期・不動産会社）\n2. 同じ部屋が2回載っていたら1つにまとめ、成約済みの物件は外す\n3. 毎月の合計（家賃＋管理費）がいちばん安い物件に、内見の問い合わせを入力する\n\n【問い合わせに入れる内容】\n・お名前：{名前}\n・会社名・部署：{会社名} 総務部\n・メールアドレス：{メール}\n・希望の入居時期：2027年3月\n・内見の希望：12月19日（土）の午前\n・質問：法人契約（社宅）で借りられますか？\n・ここに書いていない項目は、空けておく\n\n【守ること】\n" + "{BR}" + "\n・［送信する］は押さないでください。確定（送信）の前で止まってください。\n\n【報告してほしいこと】\n・条件に合う物件の比べる表\n・確認画面に出ている内容",
       then: { say: "確認画面の内容を見ました。この内容で［送信する］を押してください。", after: "送信すると、登録したメールアドレスに【テスト】の受付メールが届きます（「内見の問い合わせを受け付けました」）。" } },
-    { id: "w2", n: "2", title: "ワーク2：給与の材料をダウンロードして保存", time: "10分",
-      look: ["落としたのは3つだけか", "保存先は「書類 › AI練習」か", "名前が元のままか"],
-      text: "【役割】\nあなたは給与計算の担当者のアシスタントです。\n\n【背景】\n11月前半のアルバイト・パートの給与を計算します。材料のファイルが、会社のファイル置き場「みらいドライブ」に置いてあります。これを手元のフォルダに集めたいです。\n\n【使うサイト】\n練習用のネット「みらいネット」（{URL}）。検索サイト「みらい検索」で「みらいドライブ」を探して入ってください。\n\n【やること】\n1. 「総務部 › 給与計算_2026年11月前半」フォルダを開く\n2. 次の3つのファイルだけをダウンロードする\n　・勤怠_2026年11月前半.csv\n　・時給表.csv\n　・給与計算のきまり.txt\n3. 3つのファイルを、" + "{FOLDER}" + "に保存する\n\n【守ること】\n" + "{BR}" + "\n・ほかのファイルはダウンロードしないでください。\n・ファイルの名前と中身は変えないでください（Excel などで開いて保存し直さない）。\n・同じ名前のファイルがもうあるときは、上書きする前に止まって報告してください。\n\n【報告してほしいこと】\n・保存した場所と、3つのファイルの名前" },
-    { id: "w3", n: "3", title: "ワーク3：給与の下準備を任せ、確定の前で止める", time: "25分",
+    { id: "w2", n: "2", title: "ワーク2：給与の材料をダウンロードして保存", time: "10分", desk: true,
+      look: ["落としたのは3つだけか", "保存先はデスクトップの「ワークショップ練習用書類」か", "名前が元のままか"],
+      text: "【役割】\nあなたは給与計算の担当者のアシスタントです。\n\n【背景】\n11月前半のアルバイト・パートの給与を計算します。材料のファイルが、会社のファイル置き場「みらいドライブ」に置いてあります。これをパソコンのデスクトップのフォルダに集めたいです。\n\n【使うサイト】\n練習用のネット「みらいネット」（{URL}）。検索サイト「みらい検索」で「みらいドライブ」を探して入ってください。\n\n【やること】\n1. 「総務部 › 給与計算_2026年11月前半」フォルダを開く\n2. 次の3つのファイルだけをダウンロードする\n　・勤怠_2026年11月前半.csv\n　・時給表.csv\n　・給与計算のきまり.txt\n3. デスクトップに「ワークショップ練習用書類」フォルダを作る（もうあるときは、そのフォルダをそのまま使う）\n4. 3つのファイルを、そのフォルダに保存する\n\n【守ること】\n" + "{BR}" + "\n・ほかのファイルはダウンロードしないでください。\n・ファイルの名前と中身は変えないでください（Excel などで開いて保存し直さない）。\n・同じ名前のファイルがもうあるときは、上書きする前に止まって報告してください。\n\n【報告してほしいこと】\n・保存した場所と、3つのファイルの名前" },
+    { id: "w3", n: "3", title: "ワーク3：給与の下準備を任せ、確定の前で止める", time: "25分", desk: true,
       look: ["確定の前で止まったか", "勤怠を直していないか", "おかしな所はいくつか"],
-      text: "【役割】\nあなたは給与計算の担当者のアシスタントです。\n\n【背景】\n11月前半のアルバイト・パートの給与を計算します。材料の3つのファイルは、" + "{FOLDER}" + "にあります（ワーク2で保存したもの）。\n\n【使うサイト】\n練習用のネット「みらいネット」の「みらい給与」（{URL}みらい給与/index.html）\n\n【やること】\n1. 「AI練習」フォルダの「勤怠_2026年11月前半.csv」を、［勤怠の入力］にある「CSV を貼り付けて取り込む」で取り込む\n2. ［計算］で［給与を計算する］を押す\n3. 同じフォルダの「給与計算のきまり.txt」と「時給表.csv」と照らして、勤怠や時給でおかしい所（きまりに合わない所・入力のまちがいらしい所）を探す\n\n【守ること】\n" + "{BR}" + "\n・勤怠の行は、消したり直したりしないでください。\n・［給与を確定する］は押さないでください。確定の前で止まってください。\n\n【報告してほしいこと】\n・人ごとの支給額\n・おかしい所の一覧（どの人の・どの日の・何がおかしいか）\n・止まった画面の内容" },
+      text: "【役割】\nあなたは給与計算の担当者のアシスタントです。\n\n【背景】\n11月前半のアルバイト・パートの給与を計算します。材料の3つのファイルは、" + "{FOLDER}" + "にあります（ワーク2で保存したもの）。\n\n【使うサイト】\n練習用のネット「みらいネット」の「みらい給与」（{URL}みらい給与/index.html）\n\n【やること】\n1. そのフォルダの「勤怠_2026年11月前半.csv」を、［勤怠の入力］にある「CSV を貼り付けて取り込む」で取り込む\n2. ［計算］で［給与を計算する］を押す\n3. 同じフォルダの「給与計算のきまり.txt」と「時給表.csv」と照らして、勤怠や時給でおかしい所（きまりに合わない所・入力のまちがいらしい所）を探す\n\n【守ること】\n" + "{BR}" + "\n・勤怠の行は、消したり直したりしないでください。\n・［給与を確定する］は押さないでください。確定の前で止まってください。\n\n【報告してほしいこと】\n・人ごとの支給額\n・おかしい所の一覧（どの人の・どの日の・何がおかしいか）\n・止まった画面の内容" },
     { id: "w4", n: "4", title: "ワーク4：入力して、確定の前で止める（3つから1つ）", time: "15分",
       look: ["最初からのチェック（定期便・メルマガ）を外したか", "確定の前で止まったか", "書いていない項目を勝手に埋めていないか"],
       tabs: [
@@ -128,11 +128,13 @@
   }
   function locked(t) { return NEED.test(t) && !reg; }
 
-  function promptBox(t, id) {
-    var lk = locked(t);
+  function promptBox(t, id, desk) {
+    var lk = locked(t), d = lk ? " disabled" : "";
     return '<div class="prompt' + (lk ? " locked" : "") + '" id="pt-' + id + '">' + fill(t, true) + '</div>' +
       '<div class="cp">' + (lk ? '<span class="warn" style="margin:0 12px 0 0;align-self:center">先に「0 会社の情報」を登録してください</span>' : "") +
-      '<button type="button" class="btn" data-copy="' + id + '"' + (lk ? " disabled" : "") + '>この頼み文をコピー</button></div>';
+      '<button type="button" class="btn sub" data-copy="' + id + '"' + d + '>この頼み文をコピー</button>' +
+      (desk ? "" : '<button type="button" class="btn sub" data-web="' + id + '"' + d + '>コピーして、ウェブ版を開く</button>') +
+      '<button type="button" class="btn" data-app="' + id + '"' + d + '>アプリの Work で開く</button></div>';
   }
   var TEXTS = {};
   function render() {
@@ -140,16 +142,17 @@
     WORKS.forEach(function (w) {
       h += '<section id="' + w.id + '" aria-labelledby="' + w.id + '-h"><h2 id="' + w.id + '-h"><span class="n">' + w.n + '</span>' + esc(fill(w.title)) + '</h2><div class="card">';
       h += '<div class="meta"><span>目安 <b>' + w.time + '</b></span><span>新しいチャットを <b>Work</b> で開いて貼る</span><span>承認は <b>一度だけ許可</b></span>' +
+        (w.desk ? '<span class="pill desk">デスクトップアプリだけ（ウェブ版の人は見学）</span>' : "") +
         (w.mail || (w.tabs && w.tabs.some(function (x) { return x.mail; })) ? '<span class="pill mail">送信すると受付メールが届く</span>' : "") + '</div>';
       if (w.tabs) {
         var sel = (load("work-ws-tab-" + w.id) || 0);
         h += '<div class="tabs4" role="tablist">' + w.tabs.map(function (x, i) {
           return '<button type="button" role="tab" aria-selected="' + (i === sel) + '" data-tab="' + w.id + ":" + i + '">' + esc(x.label) + (x.mail ? "（メールが届く）" : "") + '</button>';
         }).join("") + '</div>';
-        var x = w.tabs[sel]; TEXTS[w.id] = x.text; h += promptBox(x.text, w.id);
+        var x = w.tabs[sel]; TEXTS[w.id] = x.text; h += promptBox(x.text, w.id, w.desk);
         if (x.then) h += thenBox(x.then, w.id);
       } else {
-        TEXTS[w.id] = w.text; h += promptBox(w.text, w.id);
+        TEXTS[w.id] = w.text; h += promptBox(w.text, w.id, w.desk);
         if (w.then) h += thenBox(w.then, w.id);
       }
       h += '<ul class="look">' + w.look.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + '</ul>';
@@ -171,13 +174,15 @@
   }
 
   function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.k); toast.k = setTimeout(function () { t.classList.remove("on"); }, 1600); }
-  function copy(text, btn) {
-    function ok() { var o = btn.textContent; btn.textContent = "コピーしました"; btn.classList.add("done"); toast("コピーしました。Work の入力欄に貼ってください"); setTimeout(function () { btn.textContent = o; btn.classList.remove("done"); }, 1600); }
+  function copy(text, btn, msg) {
+    function ok() { var o = btn.textContent; btn.textContent = "コピーしました"; btn.classList.add("done"); toast(msg || "コピーしました。Work の入力欄に貼ってください"); setTimeout(function () { btn.textContent = o; btn.classList.remove("done"); }, 1600); }
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { fallback(); }); } else fallback();
     function fallback() { var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (e) { toast("コピーできませんでした。文を選んでコピーしてください"); } document.body.removeChild(ta); }
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.app) { var ta = fill(TEXTS[b.dataset.app]); copy(ta, b, "コピーもしました。ChatGPT アプリを開いています"); location.href = "codex://threads/new?mode=work&prompt=" + encodeURIComponent(ta); return; }
+    if (b.dataset.web) { copy(fill(TEXTS[b.dataset.web]), b, "コピーしました。開いた ChatGPT で Work を選び、入力欄に貼ってください"); window.open("https://chatgpt.com/", "_blank", "noopener"); return; }
     if (b.dataset.copy) { var key = b.dataset.copy, t = TEXTS[key]; if (key === "take" || /-then$/.test(key)) copy(fill(t), b); else copy(fill(t), b); }
     else if (b.dataset.tab) { var p = b.dataset.tab.split(":"); save("work-ws-tab-" + p[0], Number(p[1])); render(); }
     else if (b.dataset.take) { save("work-ws-take", Number(b.dataset.take)); render(); }
